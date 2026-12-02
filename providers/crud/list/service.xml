@@ -1,4 +1,4 @@
-<sequence id="53ef68008adf452dae4a8f5a1d2fbd30">
+<sequence id="ce849e5bc69c4fe88551bb21b7fa6fb8">
 	<map id="1f142cca93dc4b5fa50550448597d473"
 		comment="Limit appears to be mandatory, otherwise you do get a count back but no actual records"
 		label="input/limit == null">
@@ -716,24 +716,24 @@
 								<from>1</from>
 								<to>output/results/totalRowCount</to>
 							</link>
-							<invoke id="9d0ba250b7244bc9ae76a2bca7438760"
-								resultName="result59726da5cabc4f69ac39b28080e5f487"
+							<invoke id="9f87a0cf80cf4845a5b35bbad34d93fb"
+								resultName="result59726da5cabc4f69ac39b28080e5f487Branch673"
 								serviceId="nabu.integrations.hubspot.out.feedbackSubmissions.services.getAll"
-								x="89"
-								y="59">
-								<link id="6ec7dcc09284439bb1f790887212f4e7">
+								x="25"
+								y="25">
+								<link id="51714fee9f624d2babd16e6079bd3254">
 									<from>parameters[name != "id"]/alias</from>
 									<to>parameters/body/properties</to>
 								</link>
-								<link id="73d81104425b47939c379b241cee5278"
+								<link id="c0a8a47d9c304a7bacf6ee9f8573adf0"
 									mask="true">
 									<from>getAllIds</from>
 									<to>parameters/body/inputs</to>
 								</link>
 							</invoke>
-							<link id="0c7140ef054c4783bdcdc0646c47f21b"
+							<link id="ef9a2db119264a57a23f9c59c83232c9"
 								mask="true">
-								<from>result59726da5cabc4f69ac39b28080e5f487/ok/body/results</from>
+								<from>result59726da5cabc4f69ac39b28080e5f487Branch673/ok/body/results</from>
 								<to>results</to>
 							</link>
 						</map>
@@ -933,23 +933,6 @@
 						<to>hasValue</to>
 					</link>
 				</map>
-				<map id="30331f7c7016424e8eec5b79ff74e17e"
-					label="filter/or">
-					<invoke id="793193d75e80414cb0b5f75367de4321"
-						resultName="resultb0904b0136cd41a88666c8759fdd69b0"
-						serviceId="nabu.utils.Object.last"
-						x="206"
-						y="197">
-						<link id="e5be654dd7c44b6aa84ba23a37820efd">
-							<from>filterGroups</from>
-							<to>options</to>
-						</link>
-					</invoke>
-					<link id="2f545a827aed48d4be1a23efacb28425">
-						<from>resultb0904b0136cd41a88666c8759fdd69b0/last</from>
-						<to>lastFilterGroup</to>
-					</link>
-				</map>
 				<switch id="91d5bc2c700f47bdbaa77b365f11d593">
 					<map id="67aa7a06c6ca446da599c1daca905ddc"
 						comment="Map hubspot filter"
@@ -1032,6 +1015,23 @@
 					<drop id="2aa4b0d4ee864f4e8dc8b44b3652f30d"
 						path="hubspotFilter/values"/>
 				</map>
+				<map id="0bcfeb093c3946ea9819209d27be9c96"
+					label="filter/or != true &amp;&amp; filterGroups[0] != null">
+					<invoke id="f91bdc6bfc094d328c2260a26c4c0337"
+						resultName="resultb0904b0136cd41a88666c8759fdd69b0"
+						serviceId="nabu.utils.Object.last"
+						x="25"
+						y="25">
+						<link id="b006d12a378641a5b351caf3bf2a7952">
+							<from>filterGroups</from>
+							<to>options</to>
+						</link>
+					</invoke>
+					<link id="cd278be35e05438abe10464ba54cffba">
+						<from>resultb0904b0136cd41a88666c8759fdd69b0/last</from>
+						<to>lastFilterGroup</to>
+					</link>
+				</map>
 				<map id="3881ff04dce046219e0e3daa86baa099"
 					comment="Add it">
 					<invoke id="13359b849f3f473b88862b7b8203b8cf"
@@ -1055,24 +1055,24 @@
 					<drop id="085023e835a240aba99cbfa90c42f948"
 						path="hubspotFilter"/>
 				</map>
-				<map id="7d6f0d628dd2470983c5c40453ea1767"
+				<map id="6d10991049ed4a6ebf72e4d2783eec86"
 					comment="Add it to the list"
-					label="!filter/or">
-					<invoke id="276151aa2cbc4d65a5d098935dfde135"
+					label="filter/or == true || filterGroups[0] == null">
+					<invoke id="98fb764cc1a9423c8ad0547a3b4266cc"
 						resultName="result721224cdca454892bed16d8b1f154ad9"
 						serviceId="nabu.utils.List.add"
-						x="104"
-						y="162">
-						<link id="863cbeda5cec4cbb86b5cc584b13596d">
+						x="25"
+						y="25">
+						<link id="30f87a3771ad4558b328702d5b8f228c">
 							<from>lastFilterGroup</from>
 							<to>object</to>
 						</link>
-						<link id="0c79c77fdd6e4d3fb678fd3b390b26b5">
+						<link id="aa90741fa7e54eb7b2f231743573a830">
 							<from>filterGroups</from>
 							<to>list</to>
 						</link>
 					</invoke>
-					<link id="8e162c75bc524d7cb31810d502f9a471">
+					<link id="50bcccf591bf45e8a5b38d3d29ea4611">
 						<from>result721224cdca454892bed16d8b1f154ad9/list</from>
 						<to>filterGroups</to>
 					</link>
@@ -1142,19 +1142,19 @@
 				</map>
 				<map id="c5ba3695b4034b87889aa76572e0bab3"
 					label="typeName == &quot;companies&quot;">
-					<invoke id="24d83f8ad9b44a4689d4ccb83b754a61"
+					<invoke id="19fd530c87984c019a2e34b57629bb37"
 						invocationOrder="1"
-						resultName="result6a2d4c71d43b45b7a16251df93a248be"
+						resultName="result6a2d4c71d43b45b7a16251df93a248beBranch1083"
 						serviceId="nabu.utils.List.size"
-						x="707"
-						y="69">
-						<link id="9e6881c8db5e4abba804049466a263c2">
+						x="275"
+						y="25">
+						<link id="63f5f95f8f9d490dbaf2411bd4c2c09a">
 							<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
 							<to>list</to>
 						</link>
 					</invoke>
-					<link id="ccb6f9bea8d64645b35c3f1c335078a1">
-						<from>result6a2d4c71d43b45b7a16251df93a248be/size</from>
+					<link id="cb6e51c20332412d8f41f83852eb1ab7">
+						<from>result6a2d4c71d43b45b7a16251df93a248beBranch1083/size</from>
 						<to>output/results/rowCount</to>
 					</link>
 					<invoke id="cceb7fcb2ae545a59829f5b6fcb900f1"
@@ -1198,19 +1198,19 @@
 				</map>
 				<map id="7702fd4e469f42538f874672461eded3"
 					label="typeName == &quot;deals&quot;">
-					<invoke id="bd4fb4a5846f479d92ac1c34f5728adc"
+					<invoke id="d98e345b92c6497da4e7fde816a21195"
 						invocationOrder="1"
-						resultName="result6a2d4c71d43b45b7a16251df93a248be"
+						resultName="result6a2d4c71d43b45b7a16251df93a248beBranch1135"
 						serviceId="nabu.utils.List.size"
-						x="884"
+						x="275"
 						y="25">
-						<link id="72ce230908624853a37f712e6a34a51d">
+						<link id="97026ea93c8c45588c739aab0d35f890">
 							<from>result93e1962e605549e5a77a6faa71ef16c6/ok/body/results</from>
 							<to>list</to>
 						</link>
 					</invoke>
-					<link id="88bcf32fea1c40a5a72fe03c4ee0588d">
-						<from>result6a2d4c71d43b45b7a16251df93a248be/size</from>
+					<link id="8e93b51be68c4129ad42d86e1998ba33">
+						<from>result6a2d4c71d43b45b7a16251df93a248beBranch1135/size</from>
 						<to>output/results/rowCount</to>
 					</link>
 					<invoke id="891d24c8b7c545d385fdad5105c68f6f"
@@ -1254,281 +1254,281 @@
 				</map>
 				<map id="43577b97d79b464dbc12cbbe36f056ed"
 					label="typeName == &quot;feedback_submissions&quot;">
-					<invoke id="bc194c6a316644b283c2e0eb953161d1"
+					<invoke id="f9897146ed984d479ae1bd0bf5c41695"
 						invocationOrder="1"
-						resultName="result6a2d4c71d43b45b7a16251df93a248be"
+						resultName="result6a2d4c71d43b45b7a16251df93a248beBranch1187"
 						serviceId="nabu.utils.List.size"
-						x="707"
-						y="69">
-						<link id="696d0e1e02aa43d891764aed50fb4b19">
-							<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						x="275"
+						y="25">
+						<link id="bef409782a934fdfb83d8fcaa674985e">
+							<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1187/ok/body/results</from>
 							<to>list</to>
 						</link>
 					</invoke>
-					<link id="3272c4ed34c44b2ca26bbec9cff7ff51">
-						<from>result6a2d4c71d43b45b7a16251df93a248be/size</from>
+					<link id="68256a4aa4444567af586738fbc56cc7">
+						<from>result6a2d4c71d43b45b7a16251df93a248beBranch1187/size</from>
 						<to>output/results/rowCount</to>
 					</link>
-					<invoke id="85a12623f3144bcf8d3139bfae13d77e"
-						resultName="resultbb7f04b51f134818a1cc866f025cc9ad"
+					<invoke id="1b0a788b06c54f139d03e2a0dbf902c8"
+						resultName="resultbb7f04b51f134818a1cc866f025cc9adBranch1187"
 						serviceId="nabu.integrations.hubspot.out.feedbackSubmissions.services.search"
-						x="94"
-						y="94">
-						<link id="6eb8f34c608642a3b41b71fd4d52bae6"
+						x="25"
+						y="110">
+						<link id="ccc907338f794162be96473a57fa72e1"
 							mask="true">
 							<from>filterGroups</from>
 							<to>parameters/body/filterGroups</to>
 						</link>
-						<link id="f29b6cd5734547bf9636fb0540798f17">
+						<link id="304274b7dc4f4965afe115f095c1fcb8">
 							<from>input/orderBy</from>
 							<to>parameters/body/sorts</to>
 						</link>
-						<link id="8ce7b81b66264cec9690bccce7e3cae6">
+						<link id="fc1174edcd92409e845da15ffc16c50d">
 							<from>parameters[name != "id"]/alias</from>
 							<to>parameters/body/properties</to>
 						</link>
-						<link id="b378cb9a3fb647cb948f19094a14c865"
+						<link id="23ce4631ad31451ab9104e9f7cb4364a"
 							sourceNotNull="true">
 							<from>input/limit</from>
 							<to>parameters/body/limit</to>
 						</link>
-						<link id="e379165855b04805a8061ccb66298f0c"
+						<link id="59e7e3b69db4487aaaf5b2c4550f594a"
 							sourceNotNull="true">
 							<from>input/offset</from>
 							<to>parameters/body/after</to>
 						</link>
 					</invoke>
-					<link id="d8f4b33a181d427abaeb6e794dfb665e"
+					<link id="54c102be17bd4e5089d557fb32af09bc"
 						mask="true">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1187/ok/body/results</from>
 						<to>results</to>
 					</link>
-					<link id="b70b0fe1db154338b73212f10638c229">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/total</from>
+					<link id="cfd48a678c1342fca36c168ab23e54e1">
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1187/ok/body/total</from>
 						<to>output/results/totalRowCount</to>
 					</link>
 				</map>
 				<map id="22d4f995b0744a50a16c9a71e4158ff4"
 					label="typeName == &quot;line_items&quot;">
-					<invoke id="e98eb83e4abf4aeabfd9ce3bf4c03a83"
+					<invoke id="f09a2b11d8834692b6095fd38b77cd10"
 						invocationOrder="1"
-						resultName="result6a2d4c71d43b45b7a16251df93a248be"
+						resultName="result6a2d4c71d43b45b7a16251df93a248beBranch1239"
 						serviceId="nabu.utils.List.size"
-						x="707"
-						y="69">
-						<link id="853764b8095e48bc8c5ab77fddbf51fc">
-							<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						x="275"
+						y="25">
+						<link id="00dd745bef344d5c9b8b1677138039e1">
+							<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1239/ok/body/results</from>
 							<to>list</to>
 						</link>
 					</invoke>
-					<link id="ffdfee2de33946b38b4a0ea72a3df0c7">
-						<from>result6a2d4c71d43b45b7a16251df93a248be/size</from>
+					<link id="ab5f05624f7e41679b42556fc471292e">
+						<from>result6a2d4c71d43b45b7a16251df93a248beBranch1239/size</from>
 						<to>output/results/rowCount</to>
 					</link>
-					<invoke id="6c54b33f111143eaa731f41d6240ecfe"
-						resultName="resultbb7f04b51f134818a1cc866f025cc9ad"
+					<invoke id="91af81988b3d425ca6e6e57071454024"
+						resultName="resultbb7f04b51f134818a1cc866f025cc9adBranch1239"
 						serviceId="nabu.integrations.hubspot.out.lineItems.services.search"
-						x="94"
-						y="94">
-						<link id="0afb00e4d35643009286c544561ec929"
+						x="25"
+						y="110">
+						<link id="19cd8a1e4ef94575ac4ea03fec6190ab"
 							mask="true">
 							<from>filterGroups</from>
 							<to>parameters/body/filterGroups</to>
 						</link>
-						<link id="bdb35a7d5cb64e8ba187171d1d031286">
+						<link id="9071f77c67d34029b58945627c311819">
 							<from>input/orderBy</from>
 							<to>parameters/body/sorts</to>
 						</link>
-						<link id="6ca1ba09efc646acaf9004a5def36db9">
+						<link id="5e41045bfead4541911b6bd9b42e3bb2">
 							<from>parameters[name != "id"]/alias</from>
 							<to>parameters/body/properties</to>
 						</link>
-						<link id="8ea458abc27843109891a3fb5fc563b8"
+						<link id="e52f9dab561c49999d946994e1b15469"
 							sourceNotNull="true">
 							<from>input/limit</from>
 							<to>parameters/body/limit</to>
 						</link>
-						<link id="f94996331ad5415f8295bc74d3c4c355"
+						<link id="2e290db22896461ea12286a6faec1892"
 							sourceNotNull="true">
 							<from>input/offset</from>
 							<to>parameters/body/after</to>
 						</link>
 					</invoke>
-					<link id="6bc4ce3746c6490783a6898eb6c55a24"
+					<link id="3077f948ad914da1aa2dabff9a540566"
 						mask="true">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1239/ok/body/results</from>
 						<to>results</to>
 					</link>
-					<link id="b85265a549074ca7bc0576605f1e71bf">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/total</from>
+					<link id="5f243acccf1e4731981e148985ae55c6">
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1239/ok/body/total</from>
 						<to>output/results/totalRowCount</to>
 					</link>
 				</map>
 				<map id="755390bfe98145399e0bc1472229131b"
 					label="typeName == &quot;products&quot;">
-					<invoke id="fec2bd2bfaa34cad9bd49177750afaf6"
+					<invoke id="d65943b0388d464ba21f4471bf7e9f70"
 						invocationOrder="1"
-						resultName="result6a2d4c71d43b45b7a16251df93a248be"
+						resultName="result6a2d4c71d43b45b7a16251df93a248beBranch1291"
 						serviceId="nabu.utils.List.size"
-						x="707"
-						y="69">
-						<link id="da2e07d6e7154c13a4a35b1f16d9cc8f">
-							<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						x="275"
+						y="25">
+						<link id="336bae4a5b484d6fa56b91a0d70727a1">
+							<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1291/ok/body/results</from>
 							<to>list</to>
 						</link>
 					</invoke>
-					<link id="0005993574c04277856436fe0e000ac2">
-						<from>result6a2d4c71d43b45b7a16251df93a248be/size</from>
+					<link id="027d1f56331748bbaf6b2aa54898802a">
+						<from>result6a2d4c71d43b45b7a16251df93a248beBranch1291/size</from>
 						<to>output/results/rowCount</to>
 					</link>
-					<invoke id="61613d4788ab403bb29665900d462bec"
-						resultName="resultbb7f04b51f134818a1cc866f025cc9ad"
+					<invoke id="5d2838e1c8a646bfa95715a2a39ba11d"
+						resultName="resultbb7f04b51f134818a1cc866f025cc9adBranch1291"
 						serviceId="nabu.integrations.hubspot.out.products.services.search"
-						x="94"
-						y="94">
-						<link id="43f77bfb6d6d4218b6d2b1ca1dcee228"
+						x="25"
+						y="110">
+						<link id="a9c1e69ad7af4bf69d56560ced404fb9"
 							mask="true">
 							<from>filterGroups</from>
 							<to>parameters/body/filterGroups</to>
 						</link>
-						<link id="1ecd1a1bc2764972a058245036236c6a">
+						<link id="608c14c91b594d49807b2dc0394f3fb2">
 							<from>input/orderBy</from>
 							<to>parameters/body/sorts</to>
 						</link>
-						<link id="f0803592ce3e4ee39135407db2118e90">
+						<link id="1b23b186a59e4c6ba2f03b3fb8f3d2b9">
 							<from>parameters[name != "id"]/alias</from>
 							<to>parameters/body/properties</to>
 						</link>
-						<link id="0c22f0de70bd4d5bbeaa1ade5bb77732"
+						<link id="cb3846ef8fa3488394fd1bac1c9556af"
 							sourceNotNull="true">
 							<from>input/limit</from>
 							<to>parameters/body/limit</to>
 						</link>
-						<link id="56f6decdb577498ba7b094396ad7fb53"
+						<link id="b92c3eb5b7e64cb5ac5eeda29259ae1c"
 							sourceNotNull="true">
 							<from>input/offset</from>
 							<to>parameters/body/after</to>
 						</link>
 					</invoke>
-					<link id="70924f4ca0464f2abb9a556bb055919e"
+					<link id="67b4de49882b43828b791d597cb983b0"
 						mask="true">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1291/ok/body/results</from>
 						<to>results</to>
 					</link>
-					<link id="39d817740b594600bd149bb394db54c0">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/total</from>
+					<link id="da2fbc8f667c4d7bb5b0d6e777b6d892">
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1291/ok/body/total</from>
 						<to>output/results/totalRowCount</to>
 					</link>
 				</map>
 				<map id="4dab683db31249329f8b9f96dbd83399"
 					label="typeName == &quot;quotes&quot;">
-					<invoke id="2a05051b1ab34c6c9eee9f0f43c1fdd8"
+					<invoke id="935998b0f046404e90c12b12517de895"
 						invocationOrder="1"
-						resultName="result6a2d4c71d43b45b7a16251df93a248be"
+						resultName="result6a2d4c71d43b45b7a16251df93a248beBranch1343"
 						serviceId="nabu.utils.List.size"
-						x="707"
-						y="69">
-						<link id="371dace9ab1b496db58507900d76c4db">
-							<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						x="275"
+						y="25">
+						<link id="17666d18cd8d4d68bc802e70ad57315c">
+							<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1343/ok/body/results</from>
 							<to>list</to>
 						</link>
 					</invoke>
-					<link id="274937a3f42948f388d46e941738dc82">
-						<from>result6a2d4c71d43b45b7a16251df93a248be/size</from>
+					<link id="7201ed5cff3e4919b0fc617acffd1802">
+						<from>result6a2d4c71d43b45b7a16251df93a248beBranch1343/size</from>
 						<to>output/results/rowCount</to>
 					</link>
-					<invoke id="ceb12dca87bc446aa94defb4c53b5684"
-						resultName="resultbb7f04b51f134818a1cc866f025cc9ad"
+					<invoke id="9f068d9ef76e46f58efb4b7c31cee6ab"
+						resultName="resultbb7f04b51f134818a1cc866f025cc9adBranch1343"
 						serviceId="nabu.integrations.hubspot.out.quotes.services.search"
-						x="94"
-						y="94">
-						<link id="364d42c6b3734a5e8511f965b71092cb"
+						x="25"
+						y="110">
+						<link id="98e95a8cfe0e43d0a3cc20cbbe06ff1b"
 							mask="true">
 							<from>filterGroups</from>
 							<to>parameters/body/filterGroups</to>
 						</link>
-						<link id="9aebad0cd4b342f3b530a32ce047438b">
+						<link id="263b6a64264045d296855e752d35f0c1">
 							<from>input/orderBy</from>
 							<to>parameters/body/sorts</to>
 						</link>
-						<link id="9169d4fda9244159b76f839d56309fe3">
+						<link id="e0fc65d1e7e742b0b38492712b4cbce3">
 							<from>parameters[name != "id"]/alias</from>
 							<to>parameters/body/properties</to>
 						</link>
-						<link id="e6319d1459dc46b3a1923d843dc80f20"
+						<link id="1639dacf145144ea8f356871100f1735"
 							sourceNotNull="true">
 							<from>input/limit</from>
 							<to>parameters/body/limit</to>
 						</link>
-						<link id="2b7cc04aba534b74ab6bf3bf28d925c7"
+						<link id="05564cdac4b5474fbaaabc50b700ecba"
 							sourceNotNull="true">
 							<from>input/offset</from>
 							<to>parameters/body/after</to>
 						</link>
 					</invoke>
-					<link id="8ab5d619dc1845549f4bc868b49e7629"
+					<link id="b1964437ae934c648fbedbfd381ad67d"
 						mask="true">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1343/ok/body/results</from>
 						<to>results</to>
 					</link>
-					<link id="caa70e6d1f9f4aa09560ae828f3560e0">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/total</from>
+					<link id="baa6169398ff4c578c73b6311fed43ba">
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1343/ok/body/total</from>
 						<to>output/results/totalRowCount</to>
 					</link>
 				</map>
 				<map id="41a94af68e5844bb9248e38ed809b1f5"
 					label="typeName == &quot;tickets&quot;">
-					<invoke id="e848421216c8427faa7867565041f0f6"
+					<invoke id="c7939d5f45b241a3a0d1c65e58db771e"
 						invocationOrder="1"
-						resultName="result6a2d4c71d43b45b7a16251df93a248be"
+						resultName="result6a2d4c71d43b45b7a16251df93a248beBranch1395"
 						serviceId="nabu.utils.List.size"
-						x="707"
-						y="69">
-						<link id="f8eb17c52aa84561adde56555cde67cd">
-							<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						x="275"
+						y="25">
+						<link id="d72e0432146c47a4972c33ae33be7af6">
+							<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1395/ok/body/results</from>
 							<to>list</to>
 						</link>
 					</invoke>
-					<link id="5ed4c0706e1b4dd7b4dda0ade6b66e26">
-						<from>result6a2d4c71d43b45b7a16251df93a248be/size</from>
+					<link id="d444baec15c34b84a264930776aaa40f">
+						<from>result6a2d4c71d43b45b7a16251df93a248beBranch1395/size</from>
 						<to>output/results/rowCount</to>
 					</link>
-					<invoke id="00300953ac094c719e2c1c61f257829f"
-						resultName="resultbb7f04b51f134818a1cc866f025cc9ad"
+					<invoke id="cc6eb7d6b8654b539c2c0b2fcfbba969"
+						resultName="resultbb7f04b51f134818a1cc866f025cc9adBranch1395"
 						serviceId="nabu.integrations.hubspot.out.tickets.services.search"
-						x="94"
-						y="94">
-						<link id="86a614dc32434ad686d1367d7b6b234b"
+						x="25"
+						y="110">
+						<link id="3c74fa142d7a4030b9dcc0a2729150ee"
 							mask="true">
 							<from>filterGroups</from>
 							<to>parameters/body/filterGroups</to>
 						</link>
-						<link id="5665abfc5e934341b0153ac399627557">
+						<link id="20109e58ae8b4d61bfff22d10edead9b">
 							<from>input/orderBy</from>
 							<to>parameters/body/sorts</to>
 						</link>
-						<link id="50d927045a1344eabf4ceea7be2a57e5">
+						<link id="d609d4e5e94a4831bd6100752474a3b0">
 							<from>parameters[name != "id"]/alias</from>
 							<to>parameters/body/properties</to>
 						</link>
-						<link id="524629e389b04d0d95af7562797c685a"
+						<link id="f804341901234de3b706dadd9b7b7d66"
 							sourceNotNull="true">
 							<from>input/limit</from>
 							<to>parameters/body/limit</to>
 						</link>
-						<link id="ba3a891ab000428e81ea4fd942c25248"
+						<link id="dc4fe98cf7cd49b8a163c75c21e0b0ba"
 							sourceNotNull="true">
 							<from>input/offset</from>
 							<to>parameters/body/after</to>
 						</link>
 					</invoke>
-					<link id="9bdc0cb0674548dfbc127dd0960d9267"
+					<link id="90037852e1cc4759975e038dd7a98812"
 						mask="true">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/results</from>
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1395/ok/body/results</from>
 						<to>results</to>
 					</link>
-					<link id="a7518bec821b45f6aa5bb3d3c2471fdc">
-						<from>resultbb7f04b51f134818a1cc866f025cc9ad/ok/body/total</from>
+					<link id="8423cd5c87114a53818d5eb94fc70921">
+						<from>resultbb7f04b51f134818a1cc866f025cc9adBranch1395/ok/body/total</from>
 						<to>output/results/totalRowCount</to>
 					</link>
 				</map>
